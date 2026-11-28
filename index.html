@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAMMS Studios — One launcher. Every HAMMS game.</title>
+<meta name="description" content="Download the free HAMMS Studios launcher for Windows. Sign in once and your games install and update themselves.">
+<meta property="og:title" content="HAMMS Studios — One launcher. Every HAMMS game.">
+<meta property="og:description" content="Download the free HAMMS Studios launcher for Windows.">
+<meta property="og:image" content="https://hammsstudios.com/assets/hero.jpg">
+<meta property="og:url" content="https://hammsstudios.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<!--
+  ONE PLACE TO EDIT: the download button always grabs the newest launcher you publish on GitHub
+  (releases/latest), so you never have to update this page for new versions.
+-->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo-mark.png" alt="HAMMS Studios"><span>HAMMS STUDIOS</span></a>
+    <nav class="links">
+      <a href="#games">Games</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" data-download href="#">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>One launcher.<br><span>Every HAMMS game.</span></h1>
+      <p class="sub">Download once, sign in with your HAMMS account, and your games install and update themselves.</p>
+      <a class="btn big" data-download href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+        Download for Windows
+      </a>
+      <div class="meta"><span data-version>Latest version</span> · Windows 10/11 · Free<br>
+        <a href="https://github.com/kylehammondsvisuals/hamms-launcher/releases" target="_blank" rel="noopener">Other versions</a></div>
+      <div class="hero-art"><img src="/assets/hero.jpg" alt="HAMMS Studios game worlds" width="1920" height="1080"></div>
+    </div>
+  </div>
+
+  <section id="games">
+    <div class="wrap">
+      <div class="eyebrow">Games</div>
+      <h2>Play now in the launcher</h2>
+      <div class="games">
+        <article class="game">
+          <img src="/assets/sweetfang.jpg" alt="Sweetfang cover art" loading="lazy">
+          <div class="body"><span class="tag">AVAILABLE IN THE LAUNCHER</span>
+            <h3>Sweetfang</h3><p>A cute 3D platformer where Mochi turns into a monster when things get sour.</p></div>
+        </article>
+        <article class="game">
+          <img src="/assets/brick-workshop.jpg" alt="Brick Workshop cover art" loading="lazy">
+          <div class="body"><span class="tag">AVAILABLE IN THE LAUNCHER</span>
+            <h3>Brick Workshop</h3><p>Build brick sets in a giant workshop with friends, then fight it out in Laser Tag.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="eyebrow">How it works</div>
+      <h2>Three steps and you're in</h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Download &amp; install</h3><p>Grab the HAMMS Studios launcher for Windows and run the installer.</p></div>
+        <div class="step"><div class="num">2</div><h3>Sign in</h3><p>Sign in or create your free HAMMS account. One account for every game.</p></div>
+        <div class="step"><div class="num">3</div><h3>Install &amp; play</h3><p>Pick a game, press Install, and play. Updates download automatically.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions</h2>
+      <details><summary>Windows says it protected my PC.</summary><p>That's Windows SmartScreen. It shows for new indie apps. Click "More info", then "Run anyway".</p></details>
+      <details><summary>Is it free?</summary><p>Yes. The launcher and an account are free.</p></details>
+      <details><summary>Mac or console?</summary><p>Windows only for now.</p></details>
+      <details><summary>How do I play with friends?</summary><p>Add them as friends in the game and join their workshop. No addresses or setup needed.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© HAMMS Studios</div>
+    <div class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+    <a class="btn" data-download href="#">Download</a>
+  </div>
+</footer>
+
+<script>
+  // Always the newest launcher build from GitHub Releases.
+  var LATEST = "https://github.com/kylehammondsvisuals/hamms-launcher/releases/latest/download/HAMMS-Studios-Setup.exe";
+  document.querySelectorAll("[data-download]").forEach(function (a) { a.href = LATEST; });
+  // Show the current version number (falls back quietly if GitHub is unreachable).
+  fetch("https://api.github.com/repos/kylehammondsvisuals/hamms-launcher/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.tag_name) document.querySelector("[data-version]").textContent = "Version " + j.tag_name.replace(/^v/, ""); })
+    .catch(function () {});
+</script>
+</body>
+</html>
