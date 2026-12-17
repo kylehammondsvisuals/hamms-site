@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset Password · HAMMS Studios</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/site.css">
+<meta name="robots" content="noindex">
+<style>
+  .reset { max-width: 460px; padding: 72px 24px 96px; }
+  .reset h1 { font-size: clamp(32px, 5vw, 44px); margin: 0 0 8px; letter-spacing: -.02em; }
+  .reset .sub { color: var(--muted); margin: 0 0 28px; }
+  .reset form { display: flex; flex-direction: column; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .reset label { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .reset input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font: inherit; }
+  .reset input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-dim); }
+  .reset button.btn { justify-content: center; border: 0; cursor: pointer; font: inherit; font-weight: 700; margin-top: 6px; }
+  .reset button.btn[disabled] { opacity: .5; cursor: default; }
+  .msg { min-height: 1.6em; margin: 4px 0 0; }
+  .msg.err { color: #ff6b6b; }
+  .msg.ok { color: var(--cyan); }
+  [hidden] { display: none !important; }
+</style></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/logo-mark.png" alt="HAMMS Studios"><span>HAMMS STUDIOS</span></a>
+<nav class="links"><a href="/#games">Games</a><a href="/#faq">FAQ</a><a class="btn" href="https://github.com/kylehammondsvisuals/hamms-launcher/releases/latest/download/HAMMS-Studios-Setup.exe">Download</a></nav></div></header>
+<main class="wrap reset">
+  <h1>Reset your password</h1>
+  <p class="sub" id="sub">Pick a new password for your HAMMS account.</p>
+  <form id="f" hidden>
+    <label for="p1">New password</label>
+    <input id="p1" type="password" autocomplete="new-password" minlength="6" required>
+    <label for="p2">Type it again</label>
+    <input id="p2" type="password" autocomplete="new-password" minlength="6" required>
+    <button class="btn" id="go" type="submit">Save new password</button>
+    <p class="msg" id="msg"></p>
+  </form>
+  <p class="msg" id="out"></p>
+</main>
+<footer><div class="wrap"><div>© HAMMS Studios</div><div class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></div></footer>
+<script>
+// The link in the reset email lands here with a one-time sign-in in the address (#access_token=...).
+// It's used once, straight from this page to the HAMMS accounts service, to set the new password.
+const API = "https://jkmaitclezeidazimlzr.supabase.co";
+const KEY = "sb_publishable_CleDFeXtBUCG4jXzSwWF9Q_mbm-6KKu";
+const h = new URLSearchParams(location.hash.slice(1));
+const q = new URLSearchParams(location.search);
+const token = h.get("access_token");
+const err = h.get("error_description") || q.get("error_description");
+const form = document.getElementById("f"), out = document.getElementById("out"), msg = document.getElementById("msg");
+// keep the one-time token out of the address bar and history
+if (location.hash) history.replaceState(null, "", location.pathname);
+if (token) {
+  form.hidden = false;
+  document.getElementById("p1").focus();
+} else {
+  out.className = "msg err";
+  out.textContent = err
+    ? "That reset link didn't work (" + err.replace(/\+/g, " ") + "). Links only work once and expire after an hour. Ask for a new one from the launcher's Forgot password."
+    : "Open this page from the link in your password reset email. Need one? Use Forgot password in the HAMMS launcher.";
+}
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const p1 = document.getElementById("p1").value, p2 = document.getElementById("p2").value;
+  msg.className = "msg err";
+  if (p1.length < 6) { msg.textContent = "Use at least 6 characters."; return; }
+  if (p1 !== p2) { msg.textContent = "Those two passwords don't match."; return; }
+  const go = document.getElementById("go");
+  go.disabled = true; msg.className = "msg"; msg.textContent = "Saving…";
+  try {
+    const r = await fetch(API + "/auth/v1/user", {
+      method: "PUT",
+      headers: { "apikey": KEY, "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ password: p1 })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.msg || d.error_description || d.message || ("error " + r.status));
+    form.hidden = true;
+    document.getElementById("sub").textContent = "";
+    out.className = "msg ok";
+    out.textContent = "Your password is changed. Go back to the HAMMS launcher (or your game) and sign in with it.";
+  } catch (x) {
+    go.disabled = false;
+    msg.className = "msg err";
+    msg.textContent = "Couldn't save it: " + x.message + ". If the link is old, ask for a new one from Forgot password.";
+  }
+});
+</script>
+</body></html>
